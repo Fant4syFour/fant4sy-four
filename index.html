@@ -352,7 +352,7 @@ letter-spacing:1px
 .mackenzie{border-top-color:var(--mackenzie)}
 .madison{border-top-color:var(--madison)}
 
-/* FAMILY SCOREBOARD */
+/* PLAYOFF BRACKET */
 
 .scoreboard{
 background:var(--panel);
@@ -366,6 +366,7 @@ border:1px solid var(--border)
 display:flex;
 justify-content:space-between;
 align-items:center;
+gap:12px;
 background:#0c121d;
 padding:13px 20px;
 border-bottom:1px solid var(--border);
@@ -377,26 +378,12 @@ color:#94a3b8
 
 .live-label{
 color:#ff5656;
-font-weight:bold
+font-weight:bold;
+text-align:right
 }
 
-.score-row{
-display:grid;
-grid-template-columns:1fr 150px;
-align-items:center;
-padding:19px 22px;
-border-bottom:1px solid var(--border)
-}
-
-.score-row:last-child{
-border-bottom:none
-}
-
-.score-manager{
-display:flex;
-align-items:center;
-gap:11px;
-font-weight:bold
+.live-label.idle{
+color:var(--yellow)
 }
 
 .manager-dot{
@@ -406,11 +393,246 @@ border-radius:50%;
 flex:0 0 auto
 }
 
-.score{
-text-align:right;
-font-size:24px;
+.bracket{
+--line:rgba(250,204,21,.45);
+--gap:44px;
+display:grid;
+grid-template-columns:minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,.8fr);
+column-gap:var(--gap);
+padding:22px 20px 24px;
+background:linear-gradient(180deg,#111827,#0d1420)
+}
+
+.bracket-round{
+display:flex;
+flex-direction:column;
+min-width:0
+}
+
+.bracket-round-title{
+display:flex;
+justify-content:space-between;
+align-items:baseline;
+gap:8px;
+margin:0 0 14px;
+padding-bottom:9px;
+border-bottom:2px solid var(--yellow);
+color:var(--yellow);
+font-size:13px;
+font-weight:900;
+letter-spacing:1.2px;
+text-transform:uppercase
+}
+
+.bracket-round-title span{
+color:#93a1b3;
+font-size:11px;
 font-weight:bold;
-color:var(--blue)
+letter-spacing:1px;
+white-space:nowrap
+}
+
+.bracket-round-body{
+position:relative;
+flex:1;
+display:flex;
+flex-direction:column;
+justify-content:space-around;
+gap:22px
+}
+
+.matchup{
+position:relative;
+background:var(--panel2);
+border:1px solid var(--border);
+border-radius:10px
+}
+
+.matchup-meta{
+display:flex;
+justify-content:space-between;
+gap:8px;
+padding:8px 12px;
+background:#0c121d;
+border-bottom:1px solid var(--border);
+border-radius:9px 9px 0 0;
+color:#8e9bad;
+font-size:10px;
+font-weight:bold;
+letter-spacing:1px;
+text-transform:uppercase
+}
+
+.matchup-status.live{color:#ff5656}
+.matchup-status.final{color:var(--yellow)}
+
+.matchup-team{
+display:grid;
+grid-template-columns:26px 10px minmax(0,1fr) 76px;
+align-items:center;
+gap:10px;
+min-height:58px;
+padding:9px 12px
+}
+
+.matchup-team+.matchup-team{
+border-top:1px solid var(--border);
+border-radius:0 0 9px 9px
+}
+
+.seed{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:26px;
+height:26px;
+border-radius:50%;
+background:#26344a;
+font-size:12px;
+font-weight:bold
+}
+
+.matchup-name{
+min-width:0;
+font-size:14px;
+font-weight:bold;
+line-height:1.25;
+overflow-wrap:anywhere
+}
+
+.matchup-points{
+text-align:right;
+font-size:18px;
+font-weight:900;
+color:white;
+font-variant-numeric:tabular-nums;
+white-space:nowrap
+}
+
+.matchup-points.empty{color:#718096}
+.matchup-team.tbd .matchup-name{color:#8e9bad;font-weight:normal;font-style:italic}
+.matchup-team.tbd .seed{color:#718096}
+.matchup-team.tbd .manager-dot{background:#39475b}
+.matchup-team.winner{background:linear-gradient(90deg,rgba(250,204,21,.16),transparent 80%)}
+.matchup-team.winner .seed{background:var(--yellow);color:#111}
+.matchup-team.winner .matchup-points{color:var(--yellow)}
+.matchup-team.loser{opacity:.5}
+
+.champion{
+position:relative;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:8px;
+min-height:150px;
+padding:20px 14px;
+text-align:center;
+background:#0c121d;
+border:1px dashed #3a4a62;
+border-radius:10px
+}
+
+.champion-trophy{
+font-size:34px;
+line-height:1;
+filter:grayscale(1);
+opacity:.4
+}
+
+.champion-label{
+color:#8e9bad;
+font-size:10px;
+font-weight:bold;
+letter-spacing:1.4px;
+text-transform:uppercase
+}
+
+.champion-name{
+color:#8e9bad;
+font-size:16px;
+font-weight:bold;
+line-height:1.25;
+overflow-wrap:anywhere
+}
+
+.champion-score{
+color:var(--yellow);
+font-size:14px;
+font-weight:900;
+font-variant-numeric:tabular-nums
+}
+
+.champion.crowned{
+background:linear-gradient(160deg,rgba(250,204,21,.2),#0c121d 75%);
+border:2px solid var(--yellow);
+box-shadow:0 0 24px rgba(250,204,21,.2)
+}
+
+.champion.crowned .champion-trophy{filter:none;opacity:1}
+.champion.crowned .champion-label{color:var(--yellow)}
+.champion.crowned .champion-name{color:white;font-size:19px}
+
+/* Desktop connectors */
+@media(min-width:1051px){
+.bracket-round-body.semis{
+display:grid;
+grid-template-rows:1fr 1fr
+}
+
+.bracket-round-body.semis .matchup{
+display:grid;
+grid-template-rows:auto 1fr 1fr
+}
+
+.bracket-round-body.semis::after{
+content:"";
+position:absolute;
+right:calc(var(--gap)/-2);
+top:calc(25% - 5.5px);
+bottom:calc(25% - 7.5px);
+width:2px;
+background:var(--line)
+}
+
+.bracket-round-body.semis .matchup::after,
+.bracket-round-body.finals .matchup::after{
+content:"";
+position:absolute;
+top:50%;
+right:calc(var(--gap)/-2 - 1px);
+width:calc(var(--gap)/2);
+height:2px;
+background:var(--line)
+}
+
+.bracket-round-body.finals .matchup::before,
+.champion::before{
+content:"";
+position:absolute;
+top:50%;
+left:calc(var(--gap)/-2 - 2px);
+width:calc(var(--gap)/2 + 1px);
+height:2px;
+background:var(--line)
+}
+}
+
+@media(max-width:1050px){
+.bracket{grid-template-columns:minmax(0,1fr);row-gap:24px;padding:18px 14px}
+.bracket-round-body{gap:14px}
+.champion{min-height:0;padding:16px 12px}
+}
+
+@media(max-width:650px){
+.scoreboard-header{padding:12px 14px;font-size:10px;letter-spacing:1px}
+.bracket{padding:14px 10px}
+.matchup-meta{padding:7px 10px}
+.matchup-team{grid-template-columns:23px 8px minmax(0,1fr) 64px;gap:8px;min-height:52px;padding:8px 10px}
+.seed{width:23px;height:23px;font-size:11px}
+.matchup-team .manager-dot{width:8px;height:8px}
+.matchup-name{font-size:13px}
+.matchup-points{font-size:16px}
 }
 
 /* STANDINGS */
@@ -688,7 +910,6 @@ nav a{display:inline-block;margin:5px 6px;font-size:11px}
 main{width:94%;padding-top:28px}
 .section-title{font-size:23px}
 .teams{grid-template-columns:1fr}
-.score-row{grid-template-columns:1fr 100px;padding:15px}
 .standings-table{font-size:12px}
 .standings-table th,.standings-table td{padding:12px 8px}
 .rank{width:23px;height:23px;margin-right:5px}
@@ -736,7 +957,7 @@ class="hero-banner">
 
 <nav>
 <a href="#home">HOME</a>
-<a href="#scoreboard">SCOREBOARD</a>
+<a href="#scoreboard">PLAYOFFS</a>
 <a href="#standings">STANDINGS</a>
 <a href="lineups.html">LINEUPS</a>
 <a href="winner-wheel.html">WINNER'S WHEEL</a>
@@ -762,16 +983,16 @@ class="franchise-banner">
 </section>
 
 <section id="scoreboard">
-<h2 class="section-title" id="scoreboard-title">Week 4 Scoreboard</h2>
+<h2 class="section-title" id="scoreboard-title">Playoff Bracket</h2>
 
 <div class="scoreboard">
 <div class="scoreboard-header">
-<span>F4SN LIVE SCORE CENTER</span>
-<span class="live-label">● LIVE</span>
+<span>F4SN PLAYOFF CENTER</span>
+<span class="live-label idle" id="playoff-status">WEEKS 17–18</span>
 </div>
 
 <div id="scoreboard-data" class="loading">
-Loading live scores...
+Loading playoff bracket...
 </div>
 </div>
 </section>
@@ -1107,17 +1328,12 @@ document
 "UPDATED "+String(data.updated||"");
 
 document
-.getElementById("scoreboard-title")
-.textContent=
-"Week "+data.week+" Scoreboard";
-
-document
 .getElementById("lineup-title")
 .textContent=
 "Week "+data.week+" Lineups";
 
 renderNFLScoreboard(nflScoreboard);
-renderScoreboard(orderedTeams);
+renderPlayoffBracket(data);
 renderStandings(
 data.standings||[],
 data.weekColumns||[],
@@ -1274,50 +1490,279 @@ String(parts[2]).padStart(2,"0")
 }
 
 /**************************************************************
- FAMILY SCOREBOARD
+ PLAYOFF BRACKET
 **************************************************************/
 
-function renderScoreboard(teams){
+const REGULAR_SEASON_END=16;
+const SEMIFINAL_WEEK=17;
+const CHAMPIONSHIP_WEEK=18;
+
+function cents(value){
+return Math.round((Number(value)||0)*100);
+}
+
+function hasScore(value){
+return value!==undefined&&value!==null&&value!==""&&Number.isFinite(Number(value));
+}
+
+/* Points a team scored in one week, or null if that week has no data. */
+function weekPoints(team,week,currentWeek){
+
+if(week>currentWeek)return null;
+
+const weekly=(team.weeklyScores||{})[String(week)];
+
+if(week===currentWeek&&hasScore(team.currentWeek)){
+return Number(team.currentWeek);
+}
+
+if(hasScore(weekly))return Number(weekly);
+
+return week===currentWeek?0:null;
+}
+
+/* Season total through the end of the regular season. */
+function regularSeasonTotal(team,currentWeek){
+
+const weekly=team.weeklyScores||{};
+let total=cents(team.seasonTotal);
+
+Object.keys(weekly).forEach(function(key){
+if(Number(key)>REGULAR_SEASON_END){
+total-=cents(weekly[key]);
+}
+});
+
+if(
+currentWeek>REGULAR_SEASON_END&&
+!hasScore(weekly[String(currentWeek)])&&
+hasScore(team.currentWeek)
+){
+total-=cents(team.currentWeek);
+}
+
+return total;
+}
+
+function playoffSeeds(data){
+
+const currentWeek=Number(data.week)||0;
+const rosters={};
+
+(data.teams||[]).forEach(function(team){
+rosters[managerKey(team.name)]=team;
+});
+
+const source=
+data.standings&&data.standings.length
+?data.standings
+:(data.teams||[]);
+
+return source.map(function(entry){
+
+const roster=rosters[managerKey(entry.name)]||{};
+
+const team={
+name:entry.name,
+seasonTotal:entry.seasonTotal,
+weeklyScores:entry.weeklyScores||roster.weeklyScores||{},
+currentWeek:roster.currentWeek
+};
+
+team.seedTotal=regularSeasonTotal(team,currentWeek);
+return team;
+
+}).sort(function(a,b){
+return b.seedTotal-a.seedTotal;
+}).slice(0,4).map(function(team,index){
+team.seed=index+1;
+return team;
+});
+}
+
+/* "upcoming", "scheduled", "live" or "final" for a playoff week. */
+function playoffWeekState(week,data){
+
+const currentWeek=Number(data.week)||0;
+
+if(currentWeek<week)return "upcoming";
+if(currentWeek>week)return "final";
+
+const scoreboard=data.nflScoreboard||{};
+const nflWeek=Number(scoreboard.week)||0;
+const games=Array.isArray(scoreboard.games)?scoreboard.games:[];
+
+if(!scoreboard.success||!games.length)return "live";
+if(nflWeek>week)return "final";
+if(nflWeek<week)return "scheduled";
+
+if(games.every(function(game){return game.completed===true;})){
+return "final";
+}
+
+const started=games.some(function(game){
+return game.live===true||game.completed===true||game.hasScore===true;
+});
+
+return started?"live":"scheduled";
+}
+
+/* A tie goes to the higher seed. */
+function playoffMatchup(top,bottom,week,data){
+
+const currentWeek=Number(data.week)||0;
+const state=top&&bottom?playoffWeekState(week,data):"upcoming";
+
+const topPoints=top&&state!=="upcoming"?weekPoints(top,week,currentWeek):null;
+const bottomPoints=bottom&&state!=="upcoming"?weekPoints(bottom,week,currentWeek):null;
+
+let winner=null;
+
+if(state==="final"&&topPoints!==null&&bottomPoints!==null){
+const diff=cents(topPoints)-cents(bottomPoints);
+if(diff>0)winner=top;
+else if(diff<0)winner=bottom;
+else winner=top.seed<bottom.seed?top:bottom;
+}
+
+return {
+state:state,
+winner:winner,
+rows:[
+{team:top,points:topPoints},
+{team:bottom,points:bottomPoints}
+]
+};
+}
+
+function matchupMarkup(matchup,label,placeholders){
+
+const statusLabels={
+upcoming:"Upcoming",
+scheduled:"Scheduled",
+live:"● Live",
+final:"Final"
+};
+
+const rows=matchup.rows.map(function(row,index){
+
+const team=row.team;
+
+if(!team){
+return `
+<div class="matchup-team tbd">
+<span class="seed">–</span>
+<span class="manager-dot"></span>
+<span class="matchup-name">${safeText(placeholders[index])}</span>
+<span class="matchup-points empty">—</span>
+</div>`;
+}
+
+const outcome=
+!matchup.winner
+?""
+:matchup.winner===team?"winner":"loser";
+
+const score=
+row.points===null
+?'<span class="matchup-points empty">—</span>'
+:`<span class="matchup-points">${points(row.points)}</span>`;
+
+return `
+<div class="matchup-team ${outcome}">
+<span class="seed" title="Seed ${team.seed}">${team.seed}</span>
+<span class="manager-dot" style="background:${teamColor(team.name)}"></span>
+<span class="matchup-name">${safeText(displayTeamName(team.name))}</span>
+${score}
+</div>`;
+}).join("");
+
+return `
+<div class="matchup">
+<div class="matchup-meta">
+<span>${safeText(label)}</span>
+<span class="matchup-status ${matchup.state}">${statusLabels[matchup.state]}</span>
+</div>
+${rows}
+</div>`;
+}
+
+function renderPlayoffBracket(data){
 
 const container=document.getElementById("scoreboard-data");
+const status=document.getElementById("playoff-status");
+const seeds=playoffSeeds(data);
 
-if(!teams.length){
-
-container.innerHTML=
-'<div class="loading">No scores available.</div>';
-
+if(seeds.length<4){
+container.className="";
+container.innerHTML='<div class="loading">Playoff bracket unavailable.</div>';
 return;
 }
 
+const semiOne=playoffMatchup(seeds[0],seeds[3],SEMIFINAL_WEEK,data);
+const semiTwo=playoffMatchup(seeds[1],seeds[2],SEMIFINAL_WEEK,data);
+const championship=playoffMatchup(semiOne.winner,semiTwo.winner,CHAMPIONSHIP_WEEK,data);
+const champion=championship.winner;
+
+const active=
+semiOne.state==="final"?championship:semiOne;
+const activeWeek=
+semiOne.state==="final"?CHAMPIONSHIP_WEEK:SEMIFINAL_WEEK;
+
+status.className="live-label"+(active.state==="live"?"":" idle");
+status.textContent=
+champion
+?"Season Complete"
+:active.state==="live"
+?"● Week "+activeWeek+" Live"
+:active.state==="final"
+?"Week "+activeWeek+" Final"
+:"Week "+activeWeek+" Up Next";
+
+const championRow=
+champion
+?championship.rows.find(function(row){return row.team===champion;})
+:null;
+
+const championMarkup=
+champion
+?`
+<div class="champion crowned">
+<div class="champion-trophy" aria-hidden="true">🏆</div>
+<div class="champion-label">${safeText(data.season||"")} Champion</div>
+<div class="champion-name">${safeText(displayTeamName(champion.name))}</div>
+<div class="champion-score">Seed ${champion.seed} • ${points(championRow.points)} PTS</div>
+</div>`
+:`
+<div class="champion">
+<div class="champion-trophy" aria-hidden="true">🏆</div>
+<div class="champion-label">${safeText(data.season||"")} Champion</div>
+<div class="champion-name">To be decided</div>
+</div>`;
+
 container.className="";
-
-container.innerHTML=
-teams.map(function(team){
-
-const color=teamColor(team.name);
-
-return `
-<div class="score-row">
-
-<div class="score-manager">
-
-<span
-class="manager-dot"
-style="background:${color}">
-</span>
-
-${safeText(displayTeamName(team.name))}
-
+container.innerHTML=`
+<div class="bracket">
+<div class="bracket-round">
+<h3 class="bracket-round-title">Semifinals<span>Week ${SEMIFINAL_WEEK}</span></h3>
+<div class="bracket-round-body semis">
+${matchupMarkup(semiOne,"Semifinal 1",[])}
+${matchupMarkup(semiTwo,"Semifinal 2",[])}
 </div>
-
-<div class="score">
-${points(team.currentWeek)}
 </div>
-
+<div class="bracket-round">
+<h3 class="bracket-round-title">Championship<span>Week ${CHAMPIONSHIP_WEEK}</span></h3>
+<div class="bracket-round-body finals">
+${matchupMarkup(championship,"Title Game",["Winner of Semifinal 1","Winner of Semifinal 2"])}
 </div>
-`;
-
-}).join("");
+</div>
+<div class="bracket-round">
+<h3 class="bracket-round-title">Champion<span>F4SN</span></h3>
+<div class="bracket-round-body">
+${championMarkup}
+</div>
+</div>
+</div>`;
 }
 
 /**************************************************************
